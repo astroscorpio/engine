@@ -617,6 +617,7 @@ def _navaratri(
     if month == "ashwin":
         junction = spans[8][1]  # the Ashtami's end, the Navami's start
         out["sandhiPuja"] = _span((junction - DANDA, junction + DANDA), q)
+        out["sarasvatiAvahana"], out["sarasvatiVisarjana"] = _sarasvati(start, q)
     else:
         # DS p. 31: the Pratipada at sunrise; at sunrise on both days or neither, the earlier.
         cov = [start <= s[i] < end for i in range(3)]
@@ -725,6 +726,68 @@ def _ashtami_navami(spans: dict, q) -> tuple[dict, dict]:
         "tithi": _tithi(a1, n1, q),
     }
     return ashtami, navami
+
+
+MULA_Q1, SHRAVANA_Q1 = 72, 84  # quarters (padas) of 3 deg 20 min, counted from Ashvini's first
+
+
+def _sarasvati(start: float, q) -> tuple[dict | None, dict | None]:
+    """DS pp. 68-69, as the lead ruled on 24 Nov 2026: Sarasvati is invoked on the day Mula's
+    first quarter begins, if it begins by day at least three muhurtas before sunset; otherwise on
+    the next day, in that quarter if three muhurtas of it remain after that sunrise, else under the
+    later quarters. She is sent off on the first day Shravana's first quarter holds between sunrise
+    and the end of the night's first watch; where it lies wholly in the later night, the next day
+    (our reading). A muhurta is a fifteenth of the daytime, a watch a quarter of the night. No
+    tithi binds: the quarters are those of the bright fortnight beginning at start, which the
+    caller takes in the nija month. None where the days cannot be formed."""
+    ay = q.ayanamsa
+
+    def quarter(t: float) -> int:
+        return int(luminaries(t, ay)[1].longitude * 3 // 10)
+
+    def days(t: float) -> list[dict]:
+        """The day t falls in and the next: sunrise, sunset and the first watch's end."""
+        s = _sunrises(t, q.lat, q.lon, 3)
+        out = []
+        for rise, nxt in zip(s, s[1:], strict=False):
+            sunset = _sunset(rise, q)
+            out.append({"rise": rise, "set": sunset, "watch": sunset + (nxt - sunset) / 4})
+        return out
+
+    def block(k: int, rule: str, span: tuple[float, float], dd: list[dict]) -> dict:
+        return {
+            "date": _date(dd[k]["rise"], q),
+            "rule": rule,
+            "quarter": _span(span, q),
+            "days": [
+                {"date": _date(d["rise"], q), "sunrise": iso(d["rise"], q.tz),
+                 "sunset": iso(d["set"], q.tz), "firstWatchEnd": iso(d["watch"], q.tz)}
+                for d in dd
+            ],
+        }  # fmt: skip
+
+    try:
+        ((m0, m1),) = _spans(quarter, MULA_Q1, start, start + 16, 0.05)
+        ((r0, r1),) = _spans(quarter, SHRAVANA_Q1, m1, start + 19, 0.05)
+        d, e = days(m0), days(r0)
+    except RuntimeError:  # the polar night or the midnight sun
+        return None, None
+    muhurta = [(x["set"] - x["rise"]) / 15 for x in d]
+    if m0 <= d[0]["set"] - 3 * muhurta[0]:
+        k, a_rule = 0, "mula_first_quarter_day"
+    elif m1 - d[1]["rise"] >= 3 * muhurta[1]:
+        k, a_rule = 1, "mula_first_quarter_next"
+    else:
+        k, a_rule = 1, "mula_later_quarters_next"
+    if r0 <= e[0]["set"]:
+        j, v_rule = 0, "shravana_first_quarter_day"
+    elif r0 <= e[0]["watch"]:
+        j, v_rule = 0, "shravana_first_quarter_first_watch"
+    elif r1 > e[1]["rise"]:
+        j, v_rule = 1, "shravana_first_quarter_day"  # begun in the later night, it holds by day
+    else:
+        j, v_rule = 1, "shravana_later_night_next"
+    return block(k, a_rule, (m0, m1), d), block(j, v_rule, (r0, r1), e)
 
 
 def _ramanavami(start: float, end: float, _next: float, q: EkadashiQuery) -> dict | None:

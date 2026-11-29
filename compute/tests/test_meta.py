@@ -296,3 +296,20 @@ def test_gochara_hindi_glosses_every_house(meta):
         lead = notes["wordingLead"]
         assert notes["wording"].startswith(lead) and lead != notes["wording"]
     assert "gocharaVerses" not in labels
+
+
+def test_sankashti_note_takes_its_fortnight_from_the_vrataraja(meta):
+    # sk-note v2 (slice5-sankashti-rows.md 885f1617): the first sentence, in both languages
+    import json
+    import pathlib
+
+    path = pathlib.Path(__file__).parents[2] / "api/src/meta/hi.labels.json"
+    labels = json.loads(path.read_text(encoding="utf-8"))
+    assert meta["sankashtiNote"].startswith(
+        "Krishna paksha: the Vratarāja's vow sets it on the dark Chaturthi current at moonrise "
+        "(Vratarāja f. 87). Moonrise is the visible rise"
+    )
+    assert labels["sankashtiNote"].startswith(
+        "कृष्ण पक्ष: व्रतराज इस व्रत का दिन कृष्ण पक्ष की वह चतुर्थी बताता है जो चंद्रोदय पर चल रही हो "
+        "(Vratarāja f. 87)। चंद्रोदय दृश्य उदय है"
+    )

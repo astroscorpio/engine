@@ -982,6 +982,16 @@ FESTIVAL_RULES = {
         "navami_three_muhurtas_evening": ("The Navami, joined to the Ashtami, covers three muhurtas of that day's evening before sunset: that day", "Nirṇaya-sindhu pp. 272–273; Dharmasindhu p. 69"),
         "navami_later": ("Under three muhurtas before sunset: the later day", "Nirṇaya-sindhu p. 273; Dharmasindhu p. 69"),
     },
+    "sarasvatiAvahana": {
+        "mula_first_quarter_day": ("Mula's first quarter begins by day, at least three muhurtas before sunset: that day", "Dharmasindhu pp. 68–69"),
+        "mula_first_quarter_next": ("Mula's first quarter begins in the last three muhurtas before sunset, or at night, and at least three muhurtas of it remain after the next sunrise: the next day, in that quarter", "Dharmasindhu p. 69"),
+        "mula_later_quarters_next": ("Mula's first quarter begins in the last three muhurtas before sunset, or at night, with under three muhurtas of it left after the next sunrise: the next day, under Mula's later quarters", "Dharmasindhu p. 69"),
+    },
+    "sarasvatiVisarjana": {
+        "shravana_first_quarter_day": ("Shravana's first quarter holds by day: that day", "Dharmasindhu p. 69"),
+        "shravana_first_quarter_first_watch": ("Shravana's first quarter begins after sunset, within the night's first watch: that day", "Dharmasindhu p. 69"),
+        "shravana_later_night_next": ("Shravana's first quarter lies wholly in the later night: the next day, under its later quarters (our reading)", None),
+    },
     "ramanavami": {
         "midday_earlier_only": ("The Navami covers midday on the earlier day only: that day", "Nirṇaya-sindhu p. 119; Dharmasindhu p. 33"),
         "later_day": ("Midday on both days, or on neither: the later day, even if the earlier has Punarvasu", "Nirṇaya-sindhu p. 119; Dharmasindhu p. 33"),
@@ -1126,6 +1136,8 @@ FESTIVAL_NOTES = {
     "navaratriDays": "Navaratra names a worship set in nine tithis, the Pratipada to the Navami (DS p. 65). Each day's worship goes with the tithi at its sunrise (our reading of DS p. 66); a tithi touching two sunrises is worshipped on both days and one touching none on the day it falls in, so the Navaratri runs eight, nine or ten days. Some keep only eight worships when a day is lost (DS p. 66). The first day is the kalasha-sthapana day.",
     "durgashtami": "Mahashtami: the Ashtami at sunrise joined to the Navami, never one touched by the Saptami however slightly, even with Mula (NS p. 263, DS p. 69). Especially praised on a Tuesday (DS). Bhadra does not bar the worship (Devī-purāṇa, NS p. 264). Those with sons do not fast on it (DS p. 69; NS p. 265).",
     "mahanavami": "The Navami joined to the Ashtami is taken for the worship and the fast when it covers three muhurtas before that day's sunset (NS pp. 272–273, DS p. 69), so Durgashtami and Mahanavami often fall on one day. The animal bali is on the Dashami-joined day (DS p. 69).",
+    "sarasvatiAvahana": "Sarasvati is invoked in the books in Ashvina's bright fortnight under Mula, and worshipped every day until Shravana; meanwhile the books are not taught, written in or read (DS pp. 68–69; Vratarāja f. 115). She is invoked on the day Mula's first quarter holds three muhurtas of the daytime before sunset, a muhurta being a fifteenth of the daytime; failing that, on the next day (DS p. 69). No tithi binds, and in a year with an adhika Ashvina the rite is in the nija month (DS p. 68).",
+    "sarasvatiVisarjana": "Sarasvati is sent off in Shravana's first quarter, by day or even at night, up to the end of the night's first watch, a watch being a quarter of the night (DS p. 69, which hedges the night limit). Where that quarter lies wholly later in the night, the text is silent; we take the next day, under its later quarters (our reading).",
     "sandhiPuja": "The worship at the junction: the last ghatika of the Ashtami and the first of the Navami, by day or by night (DS p. 69), the 48 minutes centred on the junction. A junction at midday or in the afternoon puts the Ashtami and Navami worships on one day, done together with it.",
     "chaitra-navaratri": "The Vasantika Navaratri begins on the Caitra shukla Pratipada by the Sharadiya rule (NS p. 113, DS p. 31), ten-ghatika window included (our reading of 'as for the Sharadiya'). The Ashtami (Bhavani's birth) is taken joined to the Navami (NS p. 118, DS p. 33), and the Navaratri ends on the Navami by the Mahanavami rule (DS p. 34), which can fall a day before Rama-navami. newYearDate is the Pratipada at sunrise, the earlier when at sunrise on both days or neither (DS p. 31): Gudi Padwa and Ugadi.",
     "ramanavami": "Rama was born on the Caitra shukla Navami at midday, under Punarvasu, with Cancer rising (Agastya-saṃhitā, NS pp. 118–119; DS p. 33). The fast is kept on the Navami covering midday and the arghya given then; pujaWindow is midday, the 3rd fifth of the daytime, while the Navami runs.",
@@ -1167,7 +1179,8 @@ FESTIVAL_CAUTIONS = {
     "parana_near_boundary": "A close call: had the Dvādaśī begun or ended five minutes differently, the fast would be broken {alt}.",
 }
 SANKASHTI_NOTE = (
-    "Krishna paksha, by common practice; the texts read do not state the fortnight. Moonrise "
+    "Krishna paksha: the Vratarāja's vow sets it on the dark Chaturthi current at moonrise "
+    "(Vratarāja f. 87). Moonrise "
     "is the visible rise, the Moon's upper limb with refraction (our convention; the texts "
     "do not say). On a Tuesday it is popularly Angaraki: a Chaturthi on a Tuesday 'gives "
     "fruit like the equinox' (Śātātapa, Nirṇaya-sindhu p. 73); the name was not found in the "
@@ -1677,6 +1690,8 @@ FESTIVAL_DAY_NAMES = {
     "durgashtami": ("Durga Ashtami", ["sharad-navaratri"]),
     "mahashtami": ("Maha Ashtami", ["durga-puja"]),
     "mahanavami": ("Maha Navami", ["sharad-navaratri", "durga-puja"]),
+    "sarasvatiAvahana": ("Saraswati Avahan", ["sharad-navaratri"]),
+    "sarasvatiVisarjana": ("Saraswati Visarjan", ["sharad-navaratri"]),
     "newYear": ("Hindu New Year (Gudi Padwa, Ugadi)", ["chaitra-navaratri"]),
     "bodhana": ("Bodhan", ["durga-puja"]),
     "amantrana": ("Amantran", ["durga-puja"]),
