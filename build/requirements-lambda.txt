@@ -4,3 +4,4 @@ pydantic-core==2.50.1
 annotated-types==0.8.0
 typing-extensions==4.16.0
 typing-inspection==0.4.4
+tzdata==2026.6  # IANA 2026f: astro_compute reads every zone from it, not the runtime's table

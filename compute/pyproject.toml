@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
   "pyswisseph==2.10.3.2",
   "pydantic>=2.9,<3",
+  "tzdata==2026.6",  # IANA 2026f: astro_compute/__init__.py reads every zone from it
 ]
 
 [project.optional-dependencies]
