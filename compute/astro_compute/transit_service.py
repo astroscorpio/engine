@@ -21,8 +21,8 @@ from .errors import invalid
 from .fmt import point, provenance, r6
 from .gochara_results import PHALADIPIKA_26, RESULTS
 from .ids import ENGINE_GRAHA, GRAHA_ID, NAKSHATRA_IDS, SIGN_IDS
-from .models import EventsQuery, GocharaQuery, TransitRequest
-from .timeutil import check_day, day_start, iso, iso_utc, parse_instant
+from .models import EventsQuery, GocharaQuery, StaysQuery, TransitRequest
+from .timeutil import check_day, day_start, iso, iso_utc, local_jd, parse_instant
 
 # Copies of jyotisha.hypotheses.GOCHARA_GOOD / VEDHA / NO_VEDHA_BETWEEN.
 # Importing hypotheses at runtime drags in the whole backtest stack, so the
@@ -310,6 +310,25 @@ def build(req: TransitRequest) -> dict:
         "sadeSati": _sade_sati(natal.grahas["Moon"].sign, when, ay, zone) if natal else None,
         "upcoming": _upcoming(when, req.days, ay, node, zone),
         "engine": provenance(ay, node),
+    }
+
+
+def nakshatra_stays(q: StaysQuery) -> dict:
+    """NK1: each nakshatra's next four stays of the Moon from 00:00 UTC on `from`, the one the
+    Moon is in then counted from its own start: four, so that a page baked from `from` and read
+    for a day can always show three that have not ended. An entry is one instant everywhere, so
+    the answer takes no place: the pages print it in the reader's zone. The crossings are
+    /transits/events's, searched from a day and a half before `from` to 112 days after it."""
+    start = local_jd(q.from_, 0.0, "UTC", "from")
+    entries = crossings("Moon", start - 1.5, start + 112, NAKSHATRA_WIDTH, q.ayanamsa, 0.25)
+    stays: list[list[dict]] = [[] for _ in NAKSHATRA_IDS]
+    for e, nxt in zip(entries, entries[1:], strict=False):
+        if nxt["jd"] > start and len(stays[e["index"]]) < 4:
+            stays[e["index"]].append({"start": iso_utc(e["jd"]), "end": iso_utc(nxt["jd"])})
+    return {
+        "from": q.from_.isoformat(),
+        "nakshatras": [{"id": n, "stays": s} for n, s in zip(NAKSHATRA_IDS, stays, strict=True)],
+        "engine": provenance(q.ayanamsa),
     }
 
 

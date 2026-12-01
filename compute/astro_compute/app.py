@@ -50,6 +50,7 @@ from .models import (
     MuhurtaCheck,
     MuhurtaRequest,
     PanchangQuery,
+    StaysQuery,
     TransitRequest,
     VivahPersonalRequest,
 )
@@ -139,6 +140,9 @@ ROUTES: dict[tuple[str, str], Callable[[dict, bytes | str | None], dict]] = {
     ("GET", "/v1/muhurat/vehicle"): lambda q, b: purchase.vehicle(_parse(EkadashiQuery, q)),
     ("GET", "/v1/muhurat/property"): lambda q, b: purchase.property_(_parse(EkadashiQuery, q)),
     ("GET", "/v1/transits/events"): lambda q, b: transit_service.events(_parse(EventsQuery, q)),
+    ("GET", "/v1/nakshatras/stays"): lambda q, b: transit_service.nakshatra_stays(
+        _parse(StaysQuery, q)
+    ),
     ("POST", "/v1/transits"): lambda q, b: transit_service.build(
         _parse(TransitRequest, _json_body(b))
     ),

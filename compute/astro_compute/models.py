@@ -158,6 +158,13 @@ class EventsQuery(Model):
     node: Node = "true"
 
 
+class StaysQuery(Model):
+    """GET /v1/nakshatras/stays: each nakshatra's next four Moon stays from a date (7u)."""
+
+    from_: dt.date = Field(alias="from")
+    ayanamsa: Ayanamsa = "lahiri"
+
+
 class NakshatraIn(Model):
     """A partner known only by birth star, when the birth time is unknown."""
 
