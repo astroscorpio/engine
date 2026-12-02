@@ -249,6 +249,9 @@ class PanchangQuery(Model):
     tz: str
     ayanamsa: Ayanamsa = "lahiri"
     hora: Literal["seasonal", "equal"] = "seasonal"
+    # D2: the place's country and state, for its year line
+    country: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
+    admin1: str | None = Field(default=None, max_length=80)
 
     @field_validator("tz")
     @classmethod

@@ -49,6 +49,7 @@ from .ids import (
 from .models import MonthQuery, PanchangQuery
 from .observances import _own_sunrise
 from .timeutil import aware, date_exists, day_start, iso, local_jd, offset_text
+from .year import year_line
 
 WEEKDAY = {"Sun": 0, "Moon": 1, "Mars": 2, "Mercury": 3, "Jupiter": 4, "Venus": 5, "Saturn": 6}
 UTTARAYANA_SIGNS = {9, 10, 11, 0, 1, 2}  # Sun from Makara to the end of Mithuna (sidereal)
@@ -294,6 +295,7 @@ def build(q: PanchangQuery) -> dict:
             "adhika": month.adhika,
         },
         "ayana": "uttarayana" if at_rise["Sun"].sign in UTTARAYANA_SIGNS else "dakshinayana",
+        "year": year_line(q.date, q),
         "windows": {
             "brahma": win(d.brahma.start, d.brahma.end),
             "abhijit": {
